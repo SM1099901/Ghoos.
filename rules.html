@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القوانين - Ghoos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="website-color.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background:
+                radial-gradient(ellipse at 10% 20%, rgba(53, 53, 53, 0.09) 0%, transparent 45%),
+                radial-gradient(ellipse at 90% 80%, rgba(68, 68, 68, 0.07) 0%, transparent 45%),
+                var(--black);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            border-bottom: 1px solid rgba(65, 65, 65, 0.2);
+            backdrop-filter: blur(14px);
+            background: rgba(10, 10, 10, 0.78);
+        }
+
+        .top-bar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 74px;
+            gap: 14px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--white);
+            font-family: 'Changa', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(59, 59, 59, 0.1);
+            border: 1px solid rgba(59, 59, 59, 0.3);
+            box-shadow: 0 10px 24px rgba(68, 68, 68, 0.35);
+            overflow: hidden;
+        }
+
+        .brand-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .top-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .top-links a i {
+            font-size: 14px;
+        }
+
+        .top-links a:hover,
+        .top-links a.active {
+            color: var(--primary-orange);
+        }
+
+        .rules-page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 42px 18px 50px;
+        }
+
+        .rules-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .rules-header h1 {
+            font-family: 'Changa', sans-serif;
+            font-size: clamp(34px, 5vw, 56px);
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rules-header p {
+            color: var(--text-gray);
+            font-size: clamp(15px, 2vw, 20px);
+        }
+
+        .accordion-wrap {
+            display: grid;
+            gap: 12px;
+        }
+
+        .rule-item {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(20, 20, 20, 0.9));
+            border: 1px solid rgba(34, 34, 34, 0.16);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .rule-item:hover {
+            border-color: rgba(43, 43, 43, 0.34);
+            transform: translateY(-1px);
+        }
+
+        .rule-item.active {
+            border-color: rgba(39, 39, 39, 0.5);
+        }
+
+        .rule-toggle {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            min-height: 70px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .rule-title-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: auto;
+            text-align: right;
+            font-size: clamp(18px, 2vw, 24px);
+            font-weight: 700;
+            color: var(--off-white);
+        }
+
+        .rule-type-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(51, 51, 51, 0.12);
+            border: 1px solid rgba(26, 26, 26, 0.25);
+            color: var(--primary-orange);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .rule-item.active .rule-type-icon {
+            background: rgba(51, 51, 51, 0.2);
+            border-color: rgba(29, 29, 29, 0.45);
+            color: var(--white);
+        }
+
+        .rule-icon {
+            width: 26px;
+            text-align: center;
+            font-size: 30px;
+            line-height: 1;
+            color: var(--text-gray);
+            transition: color 0.2s ease;
+        }
+
+        .rule-item.active .rule-icon {
+            color: var(--primary-orange);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.28s ease;
+        }
+
+        .rule-content-inner {
+            border-top: 1px solid rgba(54, 54, 54, 0.18);
+            padding: 14px 18px 18px;
+            color: var(--text-gray);
+            line-height: 1.9;
+            font-size: clamp(15px, 1.4vw, 19px);
+        }
+
+        .rule-content-inner ul {
+            margin-right: 18px;
+        }
+
+        .rule-content-inner li + li {
+            margin-top: 4px;
+        }
+
+        @media (max-width: 700px) {
+            .top-bar-content {
+                min-height: auto;
+                padding: 10px 0;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .top-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .top-links a {
+                font-size: 14px;
+            }
+
+            .rules-page {
+                padding-top: 30px;
+            }
+
+            .rule-toggle {
+                min-height: 62px;
+                padding: 13px 14px;
+            }
+
+            .rule-title-wrap {
+                font-size: 17px;
+            }
+
+            .rule-icon {
+                font-size: 26px;
+            }
+
+            .rule-type-icon {
+                width: 24px;
+                height: 24px;
+                font-size: 12px;
+            }
+
+            .rule-content-inner {
+                font-size: 15px;
+                padding: 12px 14px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="container top-bar-content">
+            <a href="website.html" class="brand">
+                <span class="brand-badge"><img src="logo.png" alt="Logo"></span>
+                Ghoos
+            </a>
+            <nav class="top-links">
+                <a href="website.html"><i class="fas fa-house"></i> الرئيسية</a>
+                <a href="rules.html" class="active"><i class="fas fa-gavel"></i> القوانين</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="rules-page">
+        <header class="rules-header">
+            <h1>القوانين</h1>
+            <p>يجب أن يكون لديك اطلاع كامل على قوانين السيرفر</p>
+        </header>
+
+        <section class="accordion-wrap" aria-label="قوانين السيرفر">
+            <article class="rule-item">
+                <button class="rule-toggle" type="button">
+                    <span class="rule-title-wrap">
+                        <span class="rule-type-icon" aria-hidden="true"><i class="fas fa-skull"></i></span>
+                  قوانين السيرفر
+                    </span>
+                    <span class="rule-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="rule-content">
+                    <div class="rule-content-inner">
+                        <ul>
+                            <li>احترام الاعضاء - ممنوع التحدث في الاَديان - ممنوع نشر مقاطع الاباحيه - ممنوع القذف - ممنوع الشتم - ممنوع تتكلم عن السياسه.</li>
+                           <li> ممنوع نشر روابط منها سيرفرات او هاكات - ممنوع طلب رتبه من المشرفين - ممنوع السبام كتابه او مقاطع - ممنوع التحرش.</li>
+                           <li> ممنوع العنصريه - ممنوع ترسل الأوامر غير في روم الأوامر.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script>
+        const items = document.querySelectorAll('.rule-item');
+
+        function openItem(item) {
+            const content = item.querySelector('.rule-content');
+            const icon = item.querySelector('.rule-icon');
+            item.classList.add('active');
+            icon.textContent = '-';
+            content.style.maxHeight = content.scrollHeight + 'px';
+        }
+
+        function closeItem(item) {
+            const content = item.querySelector('.rule-content');
+            const icon = item.querySelector('.rule-icon');
+            item.classList.remove('active');
+            icon.textContent = '+';
+            content.style.maxHeight = null;
+        }
+
+        items.forEach((item) => {
+            const btn = item.querySelector('.rule-toggle');
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                items.forEach((otherItem) => {
+                    if (otherItem !== item) closeItem(otherItem);
+                });
+
+                if (isActive) {
+                    closeItem(item);
+                } else {
+                    openItem(item);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
